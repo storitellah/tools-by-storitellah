@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edit CV — Folio by Storitellah</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f9fd8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="folio.css">
+<style>
+  :root { --ui: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --line: #e3e6e9; --soft: #f5f6f7; --dim: #7b828a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 13px/1.45 var(--ui); color: #1d1f21; background: var(--soft); display: flex; flex-direction: column; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .top {
+    display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; padding: .55rem .9rem; background: #fff; border-bottom: 1px solid var(--line);
+  }
+  .top .brand { font-weight: 700; margin-right: .3rem; }
+  .top .brand small { font-weight: 400; color: var(--dim); }
+  .top .brand a { color: inherit; }
+  #status { color: var(--dim); margin-right: auto; font-size: 12px; }
+  #status.dirty { color: #b26b00; } #status.err { color: #c0392b; } #status.ok { color: #1e8e3e; }
+  .btn { appearance: none; border: 1px solid var(--line); background: #fff; color: inherit; border-radius: 8px; padding: .45rem .75rem; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: transparent; font-weight: 600; }
+  .btn.primary:hover { color: #fff; filter: brightness(1.05); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.icon { padding: .25rem .45rem; border-radius: 6px; line-height: 1; color: var(--dim); }
+  .btn.danger:hover { border-color: #c0392b; color: #c0392b; }
+
+  .work { flex: 1; display: grid; grid-template-columns: minmax(340px, 460px) 1fr; min-height: 0; }
+  .form { overflow: auto; padding: 1rem; border-right: 1px solid var(--line); background: #fff; }
+  .preview { overflow: auto; padding: 1.5rem; }
+  .preview .sheet { box-shadow: 0 10px 40px rgba(0,0,0,.07); border-radius: 4px; }
+  .tabs { display: none; }
+
+  fieldset { border: 0; margin: 0 0 1.4rem; padding: 0; }
+  legend { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: .5rem; padding: 0; }
+  label.f { display: block; margin-bottom: .55rem; }
+  label.f > span { display: block; font-size: 11.5px; color: var(--dim); margin-bottom: .2rem; }
+  input[type=text], input[type=url], input[type=password], textarea, select {
+    width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: .45rem .55rem; background: #fff;
+  }
+  input:focus, textarea:focus, select:focus { outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent); border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 3.2em; }
+  .row { display: flex; gap: .4rem; align-items: center; }
+  .row > input { flex: 1; min-width: 0; }
+  .contact { margin-bottom: .4rem; }
+
+  .sec { border: 1px solid var(--line); border-radius: 10px; margin-bottom: .8rem; background: #fff; }
+  .sec > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .4rem; padding: .55rem .6rem; }
+  .sec > summary::-webkit-details-marker { display: none; }
+  .sec > summary .h { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sec > summary .h::before { content: "▸ "; color: var(--dim); }
+  .sec[open] > summary .h::before { content: "▾ "; }
+  .sec-body { padding: 0 .7rem .7rem; }
+  .item { border-left: 3px solid var(--line); padding: .5rem 0 .3rem .6rem; margin: .6rem 0; }
+  .item:hover { border-left-color: var(--accent); }
+  .item-tools { display: flex; justify-content: flex-end; gap: .25rem; margin-bottom: .3rem; }
+  .item-tools .n { margin-right: auto; color: var(--dim); font-size: 11px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 9rem; gap: .4rem; }
+  .add { width: 100%; border-style: dashed; color: var(--dim); }
+  .hint { color: var(--dim); font-size: 11.5px; margin: .2rem 0 .6rem; }
+  .check { display: flex; gap: .45rem; align-items: center; margin: .4rem 0; }
+
+  /* Sign-in + dialogs */
+  .veil { position: fixed; inset: 0; background: rgba(243,244,245,.9); backdrop-filter: blur(6px); display: grid; place-items: center; z-index: 20; padding: 1rem; }
+  .veil[hidden] { display: none; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; width: min(400px, 100%); box-shadow: 0 20px 60px rgba(0,0,0,.08); }
+  .card h2 { margin: 0 0 .3rem; font-size: 18px; }
+  .card p { color: var(--dim); margin: 0 0 1rem; }
+  .card .row { margin-top: .8rem; justify-content: flex-end; }
+  .card .err { color: #c0392b; min-height: 1.2em; margin: .5rem 0 0; font-size: 12px; }
+  .versions { max-height: 50vh; overflow: auto; margin: 0 0 .5rem; padding: 0; list-style: none; }
+  .versions li { display: flex; align-items: center; justify-content: space-between; padding: .45rem 0; border-bottom: 1px solid var(--line); gap: .5rem; }
+
+  @media (max-width: 860px) {
+    .work { grid-template-columns: 1fr; }
+    .tabs { display: flex; gap: .3rem; padding: .5rem .9rem; background: #fff; border-bottom: 1px solid var(--line); }
+    .tabs button { flex: 1; }
+    .tabs button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+    body[data-tab=form] .preview, body[data-tab=preview] .form { display: none; }
+    .preview { padding: 0; } .preview .sheet { border-radius: 0; box-shadow: none; }
+    .form { border-right: 0; }
+  }
+</style>
+</head>
+<body data-tab="form">
+  <header class="top">
+    <span class="brand">Folio <small>by <a href="https://storitellah.com" target="_blank" rel="noopener">Storitellah</a></small></span>
+    <span id="status">Loading…</span>
+    <a class="btn" href="./" target="_blank" rel="noopener">View live</a>
+    <button class="btn" id="history">History</button>
+    <button class="btn" id="import">Import</button>
+    <button class="btn" id="export">Export</button>
+    <button class="btn primary" id="publish" disabled>Publish</button>
+  </header>
+  <nav class="tabs" aria-label="View">
+    <button class="btn" data-tab="form" aria-pressed="true">Edit</button>
+    <button class="btn" data-tab="preview" aria-pressed="false">Preview</button>
+  </nav>
+  <div class="work">
+    <section class="form" id="form" aria-label="CV editor"></section>
+    <section class="preview" aria-label="Preview"><article id="sheet" class="sheet"></article></section>
+  </div>
+  <input type="file" id="file" accept="application/json,.json" hidden>
+
+  <div class="veil" id="signin">
+    <form class="card" id="signin-form" autocomplete="on">
+      <h2>Edit your CV</h2>
+      <p>Enter the edit password you set in Cloudflare. It stays on this device until you close the tab.</p>
+      <input type="text" name="username" value="folio" autocomplete="username" hidden>
+      <input type="password" id="pw" placeholder="Edit password" autocomplete="current-password" required>
+      <p class="err" id="pw-err"></p>
+      <div class="row">
+        <button type="button" class="btn" id="offline">Edit without publishing</button>
+        <button class="btn primary">Sign in</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="veil" id="hist" hidden>
+    <div class="card">
+      <h2>Earlier versions</h2>
+      <p>Each publish keeps the version it replaced (the last 30). Load one into the editor, then Publish to restore it.</p>
+      <ul class="versions" id="versions"></ul>
+      <div class="row"><button class="btn" id="hist-close">Close</button></div>
+    </div>
+  </div>
+
+<script src="folio.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const DRAFT = 'folio-draft';
+  let cv = null;           // the CV being edited
+  let published = '';      // JSON of the last published / loaded version
+  let token = sessionStorage.getItem('folio-token') || '';
+  let online = false;      // signed in to the cloud API
+  const LAYOUTS = { entries: 'Entries (title, text, date)', lines: 'Lines (one per row, date right)', inline: 'Inline list (a · b · c)' };
+
+  // ---------- status ----------
+  function status(msg, cls = '') { const s = $('#status'); s.textContent = msg; s.className = cls; }
+  function dirty() { return JSON.stringify(cv) !== published; }
+  function refreshStatus() {
+    $('#publish').disabled = !online || !dirty();
+    if (!online) status('Offline mode: changes stay on this device. Export to keep them.', '');
+    else if (dirty()) status('Unpublished changes', 'dirty');
+    else status('Up to date with the live CV', 'ok');
+  }
+
+  // ---------- preview ----------
+  let pt;
+  function preview() {
+    clearTimeout(pt);
+    pt = setTimeout(() => {
+      Folio.render(cv, $('#sheet'), { noTitle: true });
+      document.documentElement.style.setProperty('--accent', cv.settings?.accent || '#1f9fd8');
+    }, 60);
+    localStorage.setItem(DRAFT, JSON.stringify(cv));
+    refreshStatus();
+  }
+
+  // ---------- path helpers ----------
+  const get = (path) => path.split('.').reduce((o, k) => o?.[k], cv);
+  function set(path, val) {
+    const keys = path.split('.'); const last = keys.pop();
+    const obj = keys.reduce((o, k) => o[k], cv); obj[last] = val;
+  }
+  const esc = Folio.esc;
+  const field = (label, path, opts = {}) => {
+    const v = esc(get(path) ?? '');
+    const input = opts.area
+      ? `<textarea data-path="${path}" rows="${opts.rows || 3}" placeholder="${esc(opts.ph || '')}">${v}</textarea>`
+      : `<input type="text" data-path="${path}" value="${v}" placeholder="${esc(opts.ph || '')}">`;
+    return label ? `<label class="f"><span>${label}</span>${input}</label>` : input;
+  };
+  const tools = (kind, i, len) => `
+    <button type="button" class="btn icon" data-act="up" data-kind="${kind}" data-i="${i}" title="Move up" ${i === 0 ? 'disabled' : ''}>↑</button>
+    <button type="button" class="btn icon" data-act="down" data-kind="${kind}" data-i="${i}" title="Move down" ${i === len - 1 ? 'disabled' : ''}>↓</button>
+    <button type="button" class="btn icon danger" data-act="del" data-kind="${kind}" data-i="${i}" title="Remove">✕</button>`;
+
+  // ---------- form ----------
+  const open = new Set([0]);
+  function buildForm() {
+    cv.settings ||= {}; cv.contacts ||= []; cv.sections ||= [];
+    const contacts = cv.contacts.map((c, i) => `
+      <div class="contact row">
+        <input type="text" data-path="contacts.${i}.text" value="${esc(c.text)}" placeholder="Shown as">
+        <input type="text" data-path="contacts.${i}.href" value="${esc(c.href || '')}" placeholder="Link (optional)">
+        ${tools('contact', i, cv.contacts.length)}
+      </div>`).join('');
+
+    const sections = cv.sections.map((s, si) => {
+      const items = (s.items || []).map((it, ii) => {
+        const p = `sections.${si}.items.${ii}`;
+        if (s.layout === 'inline') return `<div class="row contact">${field('', p + '.text', { ph: 'Skill' })}${tools('item:' + si, ii, s.items.length)}</div>`;
+        return `<div class="item">
+          <div class="item-tools"><span class="n">#${ii + 1}</span>${tools('item:' + si, ii, s.items.length)}</div>
+          ${s.layout === 'lines' ? '' : `<div class="grid2">${field('Title', p + '.title')}${field('Date', p + '.date', { ph: '2019 – present' })}</div>`}
+          ${s.layout === 'lines' ? `<div class="grid2">${field('Line', p + '.text')}${field('Date', p + '.date')}</div>` : ''}
+          ${s.layout === 'lines' ? '' : field('Subtitle (optional)', p + '.subtitle')}
+          ${s.layout === 'lines' ? '' : field('Text', p + '.text', { area: true })}
+        </div>`;
+      }).join('');
+      return `<details class="sec" data-si="${si}" ${open.has(si) ? 'open' : ''}>
+        <summary><span class="h">${esc(s.heading || 'Untitled section')}</span>${tools('section', si, cv.sections.length)}</summary>
+        <div class="sec-body">
+          <div class="grid2">${field('Heading', `sections.${si}.heading`)}
+            <label class="f"><span>Layout</span><select data-path="sections.${si}.layout" data-rebuild>
+              ${Object.entries(LAYOUTS).map(([k, l]) => `<option value="${k}" ${(s.layout || 'entries') === k ? 'selected' : ''}>${l}</option>`).join('')}
+            </select></label></div>
+          ${items}
+          <button type="button" class="btn add" data-act="add" data-kind="item:${si}">+ Add ${s.layout === 'inline' ? 'skill' : 'entry'}</button>
+        </div>
+      </details>`;
+    }).join('');
+
+    $('#form').innerHTML = `
+      <fieldset><legend>Header</legend>
+        ${field('Name', 'name')}
+        <div class="grid2">${field('Tagline', 'tagline', { ph: 'Optional' })}${field('Label', 'label', { ph: 'Curriculum Vitae' })}</div>
+      </fieldset>
+      <fieldset><legend>Contact details</legend>
+        <p class="hint">Links can be a website, <code>mailto:you@example.com</code> or <code>tel:+254…</code>.</p>
+        ${contacts}
+        <button type="button" class="btn add" data-act="add" data-kind="contact">+ Add contact</button>
+      </fieldset>
+      <fieldset><legend>Sections</legend>
+        ${sections}
+        <button type="button" class="btn add" data-act="add" data-kind="section">+ Add section</button>
+      </fieldset>
+      <fieldset><legend>Look</legend>
+        <label class="check"><input type="color" data-path="settings.accent" value="${esc(cv.settings.accent || '#1f9fd8')}"> Accent colour</label>
+        <label class="check"><input type="checkbox" data-path="settings.credit" ${cv.settings.credit !== false ? 'checked' : ''}> Show “Made with Folio by Storitellah” in the footer and PDF</label>
+      </fieldset>`;
+  }
+
+  $('#form').addEventListener('input', (e) => {
+    const p = e.target.dataset.path; if (!p) return;
+    set(p, e.target.type === 'checkbox' ? e.target.checked : e.target.value);
+    if (/^sections\.\d+\.heading$/.test(p)) e.target.closest('.sec').querySelector('summary .h').textContent = e.target.value || 'Untitled section';
+    if ('rebuild' in e.target.dataset) buildForm();
+    preview();
+  });
+  $('#form').addEventListener('toggle', (e) => {
+    const d = e.target.closest?.('details.sec'); if (!d) return;
+    d.open ? open.add(+d.dataset.si) : open.delete(+d.dataset.si);
+  }, true);
+  $('#form').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const { act, kind } = b.dataset; const i = +b.dataset.i;
+    let list;
+    if (kind === 'contact') list = cv.contacts;
+    else if (kind === 'section') list = cv.sections;
+    else list = cv.sections[+kind.split(':')[1]].items;
+    if (act === 'add') {
+      if (kind === 'contact') list.push({ text: '', href: '' });
+      else if (kind === 'section') { list.push({ heading: 'New section', layout: 'entries', items: [{ title: '', text: '', date: '' }] }); open.add(list.length - 1); }
+      else list.push({ title: '', subtitle: '', text: '', date: '' });
+    } else if (act === 'del') {
+      const what = kind === 'section' ? `the “${list[i].heading}” section` : 'this entry';
+      if (kind !== 'contact' && !confirm(`Remove ${what}?`)) return;
+      list.splice(i, 1);
+    } else {
+      const j = act === 'up' ? i - 1 : i + 1;
+      if (j < 0 || j >= list.length) return;
+      [list[i], list[j]] = [list[j], list[i]];
+      if (kind === 'section') { const oi = open.has(i), oj = open.has(j); open.delete(i); open.delete(j); if (oi) open.add(j); if (oj) open.add(i); }
+    }
+    buildForm(); preview();
+  });
+
+  // ---------- cloud ----------
+  const api = (path, opts = {}) => fetch(path, { ...opts, headers: { ...(opts.headers || {}), authorization: 'Bearer ' + token } });
+
+  async function signIn(pw) {
+    token = pw;
+    const r = await api('/api/auth', { method: 'POST' }).catch(() => null);
+    if (r && r.status === 204) { sessionStorage.setItem('folio-token', token); online = true; return null; }
+    token = ''; sessionStorage.removeItem('folio-token');
+    if (!r) return 'Can’t reach the cloud API. Are you online?';
+    if (r.status === 404 || r.status === 405) return 'No cloud API here (it runs on Cloudflare Pages). Use “Edit without publishing”.';
+    try { return (await r.json()).error; } catch { return 'Sign-in failed (' + r.status + ').'; }
+  }
+
+  async function publish() {
+    $('#publish').disabled = true; status('Publishing…');
+    const body = JSON.stringify(cv);
+    const r = await api('/api/cv', { method: 'PUT', headers: { 'content-type': 'application/json' }, body }).catch(() => null);
+    if (r && r.ok) {
+      published = body; localStorage.removeItem(DRAFT);
+      const { savedAt } = await r.json();
+      refreshStatus(); status('Published ' + new Date(savedAt).toLocaleString(), 'ok');
+    } else {
+      let msg = 'Couldn’t publish. Check your connection.';
+      if (r) { try { msg = (await r.json()).error; } catch {} if (r.status === 401) { online = false; showSignIn(msg); } }
+      status(msg, 'err'); $('#publish').disabled = false;
+    }
+  }
+
+  async function openHistory() {
+    if (!online) { alert('Sign in to see earlier versions.'); return; }
+    const ul = $('#versions'); ul.innerHTML = '<li>Loading…</li>'; $('#hist').hidden = false;
+    const r = await api('/api/history').catch(() => null);
+    if (!r || !r.ok) { ul.innerHTML = '<li>Couldn’t load the history.</li>'; return; }
+    const { versions } = await r.json();
+    ul.innerHTML = versions.length ? versions.map((v) =>
+      `<li><span>${esc(new Date(v.savedAt).toLocaleString())}</span><button class="btn" data-id="${esc(v.id)}">Load</button></li>`).join('')
+      : '<li>No earlier versions yet. Each publish keeps the one it replaces.</li>';
+  }
+  $('#versions').addEventListener('click', async (e) => {
+    const id = e.target.dataset.id; if (!id) return;
+    if (dirty() && !confirm('Replace your unpublished changes with this version?')) return;
+    const r = await api('/api/history?id=' + encodeURIComponent(id));
+    if (!r.ok) return alert('Couldn’t load that version.');
+    cv = await r.json(); buildForm(); preview(); $('#hist').hidden = true;
+    status('Loaded an earlier version. Publish to restore it.', 'dirty');
+  });
+
+  // ---------- import / export ----------
+  $('#export').onclick = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(cv, null, 2) + '\n'], { type: 'application/json' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'cv.json' });
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  $('#import').onclick = () => $('#file').click();
+  $('#file').onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      if (!data.name || !Array.isArray(data.sections)) throw new Error('missing name or sections');
+      cv = data; buildForm(); preview();
+    } catch (err) { alert('That file isn’t a Folio CV (' + err.message + ').'); }
+  };
+
+  // ---------- chrome ----------
+  $('#publish').onclick = publish;
+  $('#history').onclick = openHistory;
+  $('#hist-close').onclick = () => { $('#hist').hidden = true; };
+  document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => {
+    document.body.dataset.tab = b.dataset.tab;
+    document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  });
+  window.addEventListener('beforeunload', (e) => { if (online && dirty()) { e.preventDefault(); e.returnValue = ''; } });
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); if (!$('#publish').disabled) publish(); }
+  });
+
+  function showSignIn(msg = '') { $('#pw-err').textContent = msg; $('#signin').hidden = false; $('#pw').focus(); }
+  $('#signin-form').onsubmit = async (e) => {
+    e.preventDefault(); $('#pw-err').textContent = 'Checking…';
+    const err = await signIn($('#pw').value);
+    if (err) { $('#pw-err').textContent = err; return; }
+    $('#signin').hidden = true; refreshStatus();
+  };
+  $('#offline').onclick = () => { online = false; $('#signin').hidden = true; refreshStatus(); };
+
+  // ---------- start ----------
+  (async () => {
+    const { cv: live } = await Folio.load();
+    published = JSON.stringify(live);
+    cv = structuredClone(live);
+    const draft = localStorage.getItem(DRAFT);
+    if (draft && draft !== published) {
+      try { if (confirm('You have unpublished changes saved on this device. Keep editing them?')) cv = JSON.parse(draft); else localStorage.removeItem(DRAFT); }
+      catch { localStorage.removeItem(DRAFT); }
+    }
+    buildForm(); preview();
+    if (token) {
+      const err = await signIn(token);
+      if (!err) { $('#signin').hidden = true; refreshStatus(); return; }
+    }
+    showSignIn();
+  })();
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
+})();
+</script>
+</body>
+</html>

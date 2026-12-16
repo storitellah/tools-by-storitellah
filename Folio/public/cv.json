@@ -1,0 +1,79 @@
+{
+  "label": "Curriculum Vitae",
+  "name": "Brian Otieno",
+  "tagline": "Photojournalist · Visual storyteller",
+  "contacts": [
+    { "text": "+254 736 350 881", "href": "tel:+254736350881" },
+    { "text": "bryanjaybee@gmail.com", "href": "mailto:bryanjaybee@gmail.com" },
+    { "text": "storitellah.com", "href": "https://storitellah.com" },
+    { "text": "narretrieve.com", "href": "https://narretrieve.com" },
+    { "text": "kiberastories.com", "href": "https://kiberastories.com" }
+  ],
+  "sections": [
+    {
+      "heading": "Professional Experience",
+      "layout": "entries",
+      "items": [
+        { "title": "Photojournalist and Founder, Kiberastories", "date": "2013 – present",
+          "text": "Telling the stories from Kibera, attempting to look beyond the chaotic appearance of the community and depicting a broader spectrum of life from socio-economic, cultural, political and environmental perspectives." },
+        { "title": "Founder, Narretrieve",
+          "text": "Narretrieve is a storytelling studio that supports NGOs, foundations and other mission-driven organisations in documenting and communicating their work with clarity through compelling photography, video and participatory storytelling." },
+        { "title": "Contributing Photographer, Everyday Africa", "date": "2017 – present",
+          "text": "A collective of photographers sharing images from across the continent aimed at undermining stereotypes and clichés." },
+        { "title": "Visual Storytelling Consultant",
+          "text": "Selected clients: Deutsche Stiftung Weltbevölkerung (DSW) · Women Deliver · UNAIDS · Equality Effect · The Global Fund · UNICEF · AMREF · Médecins Sans Frontières (MSF) · UNHCR · Gates Foundation · Save the Children" },
+        { "title": "Freelance Photojournalist",
+          "text": "National Geographic · New York Times · Agence France Presse (AFP) · BBC · Bloomberg Businessweek · DER SPIEGEL · DPA · Telegraph · The Guardian · Financial Times · ProPublica" }
+      ]
+    },
+    {
+      "heading": "Grants",
+      "layout": "lines",
+      "items": [
+        { "text": "Cultural and Artistic Responses to Environmental Change — Prince Claus Fund", "date": "2021" },
+        { "text": "COVID-19 Emergency Fund for Journalists — National Geographic", "date": "2020" },
+        { "text": "Reuters Photojournalism Grant", "date": "2019" }
+      ]
+    },
+    {
+      "heading": "Creative & Technical Skills",
+      "layout": "inline",
+      "items": [
+        { "text": "Photography" }, { "text": "Feature Writing" }, { "text": "Adobe Creative Cloud" },
+        { "text": "Canva" }, { "text": "Social Media" }, { "text": "Videography" }
+      ]
+    },
+    {
+      "heading": "Awards",
+      "layout": "entries",
+      "items": [
+        { "title": "East Africa Photography Award", "date": "2018", "text": "Winner, with the series ‘Kibera: Stories from Within’" },
+        { "title": "Kenya Photography Awards", "date": "2018", "text": "Winner in Daily Life and Portraiture categories" },
+        { "title": "Kenya Press Photo Awards", "date": "2017", "text": "Winner in Feature Stories and runners-up in Daily Life categories" },
+        { "title": "Picfair #CelebrateAfrica", "date": "2017", "text": "Grand Prize Winner" },
+        { "title": "UNESCO MGIEP Youth Lens", "date": "2015", "text": "2nd Prize Winner" }
+      ]
+    },
+    {
+      "heading": "Exhibitions",
+      "layout": "entries",
+      "items": [
+        { "title": "Stories from Kibera by Project Kenya", "text": "New York, USA", "date": "April 2019" },
+        { "title": "Kibera: Life in the Slum", "text": "Guardian News and Media, London", "date": "August 2019" },
+        { "title": "La Fabrication Populaire de l’Urbanité, ENSA — Exhibition", "text": "Paris-La Villette, Paris, France", "date": "October 2018" },
+        { "title": "Stories from Within — Exhibition", "text": "Kampala, Uganda", "date": "October 2018" }
+      ]
+    },
+    {
+      "heading": "Education",
+      "layout": "entries",
+      "items": [
+        { "title": "Multimedia University of Kenya", "subtitle": "Diploma in Journalism and Strategic Public Relations (October 2016)", "date": "2013 – 2016",
+          "text": "Majored in broadcast journalism, radio and TV production, feature writing, photography." },
+        { "title": "New York Times Portfolio Review", "date": "2019", "text": "Selected participant" },
+        { "title": "World Press Photo East Africa Masterclass", "date": "2016", "text": "Selected participant (1/12 out of 110 portfolios)" }
+      ]
+    }
+  ],
+  "settings": { "accent": "#1f9fd8", "credit": true }
+}
