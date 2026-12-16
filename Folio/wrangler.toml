@@ -1,0 +1,16 @@
+# Cloudflare Pages project for Folio by Storitellah.
+# The static site is in ./public; the cloud-edit API is in ./functions.
+name = "folio-cv"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-01-01"
+
+# KV namespace that stores the published CV and its history.
+# Create it with:  npx wrangler kv namespace create CV_STORE
+# then paste the id it prints below (or bind it in the Pages dashboard instead).
+[[kv_namespaces]]
+binding = "CV_STORE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# The edit password is a secret, never put it here. Set it with:
+#   npx wrangler pages secret put EDIT_PASSWORD --project-name folio-cv
+# or in the dashboard: Settings → Variables and Secrets.
